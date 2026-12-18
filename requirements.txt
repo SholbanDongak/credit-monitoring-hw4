@@ -1,0 +1,8 @@
+pandas>=2.0,<3.0
+numpy>=1.24
+scikit-learn>=1.4
+catboost>=1.2
+evidently==0.7.23
+fairlearn>=0.12
+prometheus-client>=0.20
+flask

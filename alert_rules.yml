@@ -1,0 +1,29 @@
+groups:
+  - name: credit_model_alerts
+    rules:
+      - alert: ModelF1BelowThreshold
+        expr: model_f1_score{dataset="current"} < 0.70
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "F1 модели ниже порога"
+          description: "Текущий F1 = {{ $value | printf \"%.3f\" }}"
+
+      - alert: DataDriftDetected
+        expr: model_data_drift_detected == 1
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Обнаружен дрифт данных"
+          description: "Evidently зафиксировал dataset drift"
+
+      - alert: FairnessGapHigh
+        expr: model_fairness_gap{metric="demographic_parity_difference"} > 0.10
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Высокий demographic parity gap по sex"
+          description: "DPD = {{ $value }}"
